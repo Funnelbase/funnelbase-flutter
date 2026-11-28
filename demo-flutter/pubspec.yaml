@@ -2,7 +2,6 @@ name: trade_demo
 description: "The trading demo, in Flutter: the native demos screen for screen, over funnelbase_flutter."
 publish_to: 'none'
 version: 0.1.0+1
-resolution: workspace
 
 environment:
   sdk: ^3.11.0
@@ -11,9 +10,10 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  # The SDK, by version exactly as a customer's app depends on it. Inside this repository's pub
-  # workspace the version resolves to packages/, so an edit to any of the four packages is picked
-  # up by the next build with nothing to publish.
+  # The released SDK from pub.dev, exactly as a customer's app depends on it; pubspec.lock pins it.
+  # Raise this after each release (RELEASING.md). To build against packages/ instead — an
+  # unreleased change — copy pubspec_overrides.local-sdk.yaml to pubspec_overrides.yaml (gitignored)
+  # and run `flutter pub get` here.
   funnelbase_flutter: ^0.2.0
   # SHA-256 for the user id derived from a username (lib/identity/user_id.dart). BSD-3, Dart team.
   crypto: 3.0.7

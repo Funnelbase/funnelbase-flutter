@@ -44,14 +44,18 @@ The endpoint is shown on Manage → Platforms; a self-hosted install uses its ow
 
 ## Working in this repository
 
-The four packages and the demo are one [pub workspace](https://dart.dev/tools/pub/workspaces):
-each package depends on its siblings by version, and inside the workspace those versions resolve to
-`packages/`.
+The four packages are one [pub workspace](https://dart.dev/tools/pub/workspaces): each package
+depends on its siblings by version, and inside the workspace those versions resolve to `packages/`.
 
 ```bash
 flutter pub get                                   # at the root
-(cd packages/funnelbase_flutter && flutter test)  # any package, or demo-flutter
+(cd packages/funnelbase_flutter && flutter test)  # any package
 ```
+
+The demo is not in the workspace. It depends on the released packages from pub.dev, as an app does,
+and is resolved on its own (`cd demo-flutter && flutter pub get`). To try an unreleased change in it,
+copy `demo-flutter/pubspec_overrides.local-sdk.yaml` to `demo-flutter/pubspec_overrides.yaml`
+(gitignored) and run `flutter pub get` there; delete the copy to go back.
 
 Run `flutter pub get` at the root, where the workspace switches on Swift Package Manager. On macOS,
 `flutter pub get` inside one of the packages stops with "only Swift Package Manager compatible"

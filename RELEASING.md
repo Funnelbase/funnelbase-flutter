@@ -30,6 +30,12 @@ A package can be published only once everything it depends on is published, so a
 Releases are not undoable: pub.dev keeps every published version (a version can be retracted for 7
 days, never deleted).
 
+## After a release
+
+The demo depends on the released `funnelbase_flutter` from pub.dev: once it shows there, raise the
+constraint in `demo-flutter/pubspec.yaml`, run `flutter pub get` in `demo-flutter` so
+`pubspec.lock` moves to it, and merge that as a pull request of its own.
+
 ## The first version of each package, by hand
 
 pub.dev's automated publishing is switched on from a package's admin page, which exists only once
