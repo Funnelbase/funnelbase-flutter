@@ -4,7 +4,8 @@ The Funnelbase Flutter SDK: a federated plugin over the native SDKs, never a cop
 `funnelbase_flutter` (what apps import), `funnelbase_flutter_platform_interface`,
 `funnelbase_flutter_android` (over `com.funnel-base:funnelbase-android` from Maven Central) and
 `funnelbase_flutter_ios` (over the `Funnelbase` Swift package from funnelbase-ios), plus
-`demo-flutter`, the trading app screen for screen with the native demos. One pub workspace;
+`demo-flutter`, the trading app screen for screen with the native demos, on the released packages
+from pub.dev. One pub workspace for the four packages;
 published to pub.dev under the verified publisher funnel-base.com. Public repository, Apache 2.0.
 
 Read before changing an area: [docs/sdk-flutter.md](docs/sdk-flutter.md) (the design, how the
@@ -40,7 +41,8 @@ native SDKs are linked, push, what was left out), [docs/event-contract.md](docs/
 
 ```bash
 flutter pub get                       # at the root: the whole workspace
-# then in each of packages/* and demo-flutter:
+# then in each of packages/*, and in demo-flutter after its own `flutter pub get`
+# (with pubspec_overrides.local-sdk.yaml copied to pubspec_overrides.yaml for packages/):
 flutter analyze && flutter test
 flutter pub publish --dry-run         # packages only: must report 0 warnings
 # the demo against the native SDKs:

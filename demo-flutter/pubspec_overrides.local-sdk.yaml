@@ -1,0 +1,19 @@
+# The demo against the four packages in this repository rather than the released ones on pub.dev:
+# how an unreleased change is tried on a device. Copy this file to pubspec_overrides.yaml (which is
+# gitignored) and run `flutter pub get` in demo-flutter/; delete that copy to go back to the
+# released packages.
+#
+#   cp pubspec_overrides.local-sdk.yaml pubspec_overrides.yaml && flutter pub get
+#
+# The native SDKs underneath are unchanged by this: the released Android SDK from Maven Central and
+# the iOS SDK from its git tags, unless FUNNELBASE_IOS_PATH or mavenLocal() says otherwise
+# (docs/sdk-flutter.md).
+dependency_overrides:
+  funnelbase_flutter:
+    path: ../packages/funnelbase_flutter
+  funnelbase_flutter_android:
+    path: ../packages/funnelbase_flutter_android
+  funnelbase_flutter_ios:
+    path: ../packages/funnelbase_flutter_ios
+  funnelbase_flutter_platform_interface:
+    path: ../packages/funnelbase_flutter_platform_interface

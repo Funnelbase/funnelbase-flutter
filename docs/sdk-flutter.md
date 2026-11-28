@@ -204,9 +204,17 @@ built-in Kotlin reads it and the app needs no Kotlin plugin of its own.
 The plugin also lists `mavenLocal()`, after Maven Central, so a version not released yet resolves
 from `./gradlew publishToMavenLocal` in funnelbase-android.
 
-**In this repository** the four packages and the demo are one pub workspace: each package depends
-on its siblings by version, as it does once published, and inside the workspace those versions
-resolve to `packages/`. Run `flutter pub get` at the root.
+**In this repository** the four packages are one pub workspace: each package depends on its
+siblings by version, as it does once published, and inside the workspace those versions resolve to
+`packages/`. Run `flutter pub get` at the root.
+
+The demo is outside the workspace and depends on the released packages from pub.dev, pinned by its
+own `pubspec.lock`, so it proves what an app actually installs; its native SDKs are the released
+ones too (`funnelbase-android-fcm` in `android/app/build.gradle.kts`, the funnelbase-ios package
+reference in Xcode). To try an unreleased change to the packages, copy
+`demo-flutter/pubspec_overrides.local-sdk.yaml` to `pubspec_overrides.yaml` beside it (gitignored)
+and run `flutter pub get` in `demo-flutter`: `pub get` lists each overridden package with a `!`.
+Delete the copy and run `pub get` again to go back.
 
 ## The demo app
 
@@ -227,8 +235,8 @@ initialises nothing. The endpoints default to the emulator's `10.0.2.2:8080` and
 `localhost:8080`, a backend on the same machine; a physical device wants the host's LAN address.
 
 ```bash
-flutter pub get                          # at the repository root
 cd demo-flutter
+flutter pub get                          # the released packages; see above for packages/
 cp config.example.json config.json       # then fill in the two keys
 flutter run --dart-define-from-file=config.json           # -d <device>
 ```

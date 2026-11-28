@@ -52,3 +52,7 @@ app.*.map.json
 /ios/Runner/GoogleService-Info.plist
 # Signing for a device: a developer team of your own (ios/Flutter/Signing.example.xcconfig).
 /ios/Flutter/Signing.xcconfig
+
+# The local-SDK switch (pubspec_overrides.local-sdk.yaml), never committed: the demo ships on the
+# released packages.
+/pubspec_overrides.yaml
